@@ -1,6 +1,6 @@
 # Forge Adventure HD Retexture
 
-Repainted 4x art for the Adventure mode of [Forge](https://github.com/Card-Forge/forge). Characters, enemies, portraits, items, towns, dungeons, roads, trees, shop signs and menu screens all have new art. Everything keeps its original size on screen, and no original game file is replaced.
+Repainted 4x art for the Adventure mode of [Forge](https://github.com/Card-Forge/forge). Characters, enemies, portraits, items, towns, dungeons, roads, trees, shop signs and the painted screen backgrounds have new art. Buttons, panels, text and small icons still use the original art. Everything keeps its original size on screen, and no original game file is replaced.
 
 ![The original art on the left, the new art on the right](pictures/before-and-after.png)
 
@@ -54,7 +54,7 @@ The `retexture` folder is laid out like the game's `res` folder. The game looks 
 
 ## Pictures
 
-![Inn, arena, spell smith, shard trader, inventory and overworld](pictures/game-screens.png)
+![Title screen, inn and shard trader, before and after](pictures/screens-before-and-after.png)
 
 ![Characters, old next to new](pictures/characters.png)
 
