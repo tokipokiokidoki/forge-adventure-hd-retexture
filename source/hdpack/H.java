@@ -1,6 +1,7 @@
 package hdpack;
 import com.badlogic.gdx.graphics.*; import com.badlogic.gdx.graphics.Pixmap.*; import java.nio.*;
-/** Keeps a 4x copy (Pixmap.hd) in step with an image. Only images that touch HD art ever get one. */
+/** Keeps a 4x copy (Pixmap.hd) in step with an image. Only images that touch HD art ever get one.
+ *  It also hands the bigger copy to the graphics card. */
 public final class H { public static final int Q=4; static int max=0;
   static Pixmap make(Pixmap p){ long w=(long)p.getWidth()*Q,h=(long)p.getHeight()*Q; // under 8px: mini-map samples, where HD only adds memory and gaps
     if(p.hdOwner!=null||w>16384||h>16384||p.getWidth()<8||p.getHeight()<8)return null;
