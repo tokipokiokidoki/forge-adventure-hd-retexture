@@ -15,7 +15,7 @@ public class FileTextureData implements TextureData {
     java.io.File h=hd();
     // Map tilesets are uploaded again after the game pads them, so skip HD for the first, throwaway upload.
     if(h!=null&&gpu&&file.path().replace('\\','/').contains("/maps/")&&!file.sibling(file.nameWithoutExtension()+".atlas").exists())h=null;
-    if(h!=null&&p.hd==null) try{ Pixmap q=new Pixmap(new FileHandle(h)); int k=q.getWidth()/p.getWidth(); if((k==hdpack.H.Q||k==2&&gpu)&&q.getWidth()==p.getWidth()*k&&q.getHeight()==p.getHeight()*k)hdpack.H.attach(p,q); else q.dispose(); }catch(RuntimeException e){System.err.println("[hd] "+h+": "+e);}
+    if(h!=null&&p.hd==null) try{ Pixmap q=new Pixmap(new FileHandle(h)); int k=q.getWidth()/p.getWidth(); if((k==hdpack.H.Q||k==2&&gpu)&&q.getWidth()==p.getWidth()*k&&q.getHeight()==p.getHeight()*k){ hdpack.H.attach(p,q); if(gpu)hdpack.H.move(q,h); } else q.dispose(); }catch(RuntimeException e){System.err.println("[hd] "+h+": "+e);}
     return p;}
   private java.io.File hd(){ if(file==null)return null; String s=file.path().replace('\\','/'); int i=s.lastIndexOf("res/adventure/"); if(i<0)return null;
     for(String d:new String[]{"retexture/","retextureUI/"}){ java.io.File h=new java.io.File(s.substring(0,i)+d+s.substring(i+4)); if(h.isFile())return h; } return null;}

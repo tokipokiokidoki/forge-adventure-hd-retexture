@@ -45,7 +45,7 @@ To get the original font back, delete `retextureUI/adventure/common/skin/LanaPix
 
 ## Already have an earlier download?
 
-Close Forge, download the zip again and extract it over the old one. Replace the files when asked. This adds the new buttons, panels and small icons.
+Close Forge, download the zip again and extract it over the old one. Replace the files when asked. This adds the new buttons, panels and small icons, the signed menu pictures and the moving robe.
 
 ## After a Forge update
 
@@ -55,7 +55,8 @@ Updating with Forge Launcher deletes files that are not part of Forge, so it may
 
 - **Off:** rename the `retexture` and `retextureUI` folders and restart the game. Rename them back to turn the new art on again.
 - **Only the buttons off:** rename just `retextureUI`. It holds the buttons, panels, key pictures and small icons, plus the font if you added it.
-- Both ways work with the launcher and the exe.
+- **Only the moving robe off:** delete `title_bg.move.png` and `title_bg.move.txt` in `retexture/adventure/common/ui`. The menu picture stands still again.
+- All of these work with the launcher and the exe.
 - **Remove:** if you use Forge Launcher, first delete `-javaagent:hd-sprites.jar` from **Extra Java arguments** and click **Save**. Then delete `forge-adventure.l4j.ini`, `forge-adventure-hd.cmd`, `forge-adventure-hd.sh`, `hd-sprites.jar`, `HD-SPRITES-README.txt`, `HD-FONT-README.txt` if you have it, and the `retexture` and `retextureUI` folders. Don't delete only `hd-sprites.jar`, because the game won't start without it until the rest is gone too.
 
 ## Use your own art
@@ -70,6 +71,10 @@ The `retexture` and `retextureUI` folders are laid out like the game's `res` fol
 - In testing, the new art used about 1.2 GB more graphics memory, and maps took 1 to 2 seconds to open.
 
 ## Pictures
+
+The robe of the figure on the menu moves in the wind:
+
+![The menu with the moving robe](pictures/moving-menu.gif)
 
 ![Title screen, inn and shard trader, before and after](pictures/screens-before-and-after.png)
 
