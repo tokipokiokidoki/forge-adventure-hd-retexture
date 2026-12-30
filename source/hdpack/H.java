@@ -28,19 +28,19 @@ public final class H { public static final int Q=4; static int max=0;
   public static void setPixels(Pixmap p,ByteBuffer b){drop(p);}
   static void drop(Pixmap p){Pixmap h=p.hd; if(h!=null){p.hd=null;h.hdOwner=null;if(!h.isDisposed())h.dispose();}}
   public static void dispose(Pixmap p){drop(p); Pixmap o=p.hdOwner; if(o!=null){p.hdOwner=null;o.hd=null;if(!o.isDisposed())o.dispose();}}
-  // A moving part inside a still picture: <name>.move.png holds the frames below each other, <name>.move.txt holds "x y frames milliseconds".
+  // A moving part inside a still picture: <name>.move.png or .jpg holds the frames below each other, <name>.move.txt holds "x y frames milliseconds".
   static Pixmap moving,strip; static String from; static int[] at; static int tex=0,shown=-1,mip=-1;
-  public static void move(Pixmap big,java.io.File f){ String b=f.getPath().replaceFirst("\\.png$",".move"); java.io.File t=new java.io.File(b+".txt"),i=new java.io.File(b+".png"); if(!t.isFile()||!i.isFile())return;
+  public static void move(Pixmap big,java.io.File f){ String b=f.getPath().replaceFirst("\\.png$",".move"); java.io.File t=new java.io.File(b+".txt"),i=new java.io.File(b+".png"); if(!i.isFile())i=new java.io.File(b+".jpg"); if(!t.isFile()||!i.isFile())return;
     try{ if(!b.equals(from)||strip==null){ int[] a=java.util.Arrays.stream(java.nio.file.Files.readString(t.toPath()).trim().split("\\s+")).mapToInt(Integer::parseInt).toArray(); Pixmap s=new Pixmap(new com.badlogic.gdx.files.FileHandle(i));
         if(a.length!=4||a[2]<1||a[3]<1||s.getHeight()%a[2]!=0||a[0]<0||a[1]<0||a[0]+s.getWidth()>big.getWidth()||a[1]+s.getHeight()/a[2]>big.getHeight()){s.dispose();throw new RuntimeException("does not fit the picture");}
         if(strip!=null)strip.dispose(); strip=s;at=a;from=b;tex=0; }
       moving=big; }catch(Exception e){System.err.println("[hd] "+t+": "+e);} }
   /** called by GLTexture right after it selects a texture for drawing: puts the frame for this moment into the picture */
-  public static void bound(int handle){ if(handle!=tex||tex==0)return; int n=(int)(System.nanoTime()/1000000L/at[3]%at[2]); if(n==shown)return; shown=n; GL20 g=com.badlogic.gdx.Gdx.gl; int h=strip.getHeight()/at[2]; ByteBuffer b=strip.getPixels(); int lim=b.limit(),size=lim/at[2];
+  public static void bound(int handle){ if(handle!=tex||tex==0||strip==null)return; int n=(int)(System.nanoTime()/1000000L/at[3]%at[2]); if(n==shown)return; shown=n; GL20 g=com.badlogic.gdx.Gdx.gl; int h=strip.getHeight()/at[2]; ByteBuffer b=strip.getPixels(); int lim=b.limit(),size=lim/at[2];
     if(mip<0){IntBuffer q=ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asIntBuffer(); g.glGetTexParameteriv(GL20.GL_TEXTURE_2D,GL20.GL_TEXTURE_MIN_FILTER,q); mip=q.get(0)>=0x2700?1:0;}
     b.limit((n+1)*size); b.position(n*size); g.glPixelStorei(GL20.GL_UNPACK_ALIGNMENT,1); g.glTexSubImage2D(GL20.GL_TEXTURE_2D,0,at[0],at[1],strip.getWidth(),h,strip.getGLFormat(),strip.getGLType(),b); b.limit(lim); b.position(0);
     if(mip==1)g.glGenerateMipmap(GL20.GL_TEXTURE_2D); }
-  public static void gone(int handle){ if(handle==tex)tex=0; }
+  public static void gone(int handle){ if(handle==tex){tex=0; if(strip!=null&&moving==null){strip.dispose();strip=null;}} }
   /** called by GLTexture with the image about to go to the graphics card */
   public static Pixmap upload(Pixmap p){ if(p==null||p.hd==null||p.hd.isDisposed())return p; // screens use 2x art, everything else 4x
     if(max==0){IntBuffer b=ByteBuffer.allocateDirect(64).order(ByteOrder.nativeOrder()).asIntBuffer(); com.badlogic.gdx.Gdx.gl.glGetIntegerv(GL20.GL_MAX_TEXTURE_SIZE,b); max=Math.max(1,b.get(0));}
