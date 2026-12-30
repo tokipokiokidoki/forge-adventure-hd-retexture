@@ -1,6 +1,6 @@
 # Forge Adventure HD Retexture
 
-Repainted 4x art for the Adventure mode of [Forge](https://github.com/Card-Forge/forge). Characters, enemies, portraits, items, towns, dungeons, roads, trees, shop signs, the painted screen backgrounds, buttons, panels and small icons have new art. Text still uses the game's original font. Everything keeps its original size on screen, and no original game file is replaced.
+Repainted 4x art for the Adventure mode of [Forge](https://github.com/Card-Forge/forge). Characters, enemies, portraits, items, towns, dungeons, roads, trees, shop signs, the painted screen backgrounds, buttons, panels and small icons have new art. Text keeps the game's original font unless you add the [optional font zip](#optional-smooth-font). Everything keeps its original size on screen, and no original game file is replaced.
 
 ![The original art on the left, the new art on the right](pictures/before-and-after.png)
 
@@ -32,6 +32,17 @@ Start `forge-adventure.exe` as usual. There is nothing to set up.
 
 If you still see the old art, start `forge-adventure-hd.cmd` instead.
 
+## Optional: smooth font
+
+`forge-hd-font.zip` on the [Releases page](https://github.com/tokipokiokidoki/forge-adventure-hd-retexture/releases/latest) replaces the blocky pixel letters in Adventure mode with the Literata font. Text takes up the same space as before.
+
+1. Install the main zip first. Your Forge folder should have a `retextureUI` folder.
+2. Close Forge and extract `forge-hd-font.zip` into the same Forge folder.
+
+To get the original font back, delete `retextureUI/adventure/common/skin/LanaPixel.png`. Turning off the whole `retextureUI` folder also turns the font off. Chinese, Japanese and Korean text keeps the original letters. The font uses about 170 MB more graphics memory.
+
+![The original font and the smooth font](pictures/font.png)
+
 ## Already have an earlier download?
 
 Close Forge, download the zip again and extract it over the old one. Replace the files when asked. This adds the new buttons, panels and small icons.
@@ -43,9 +54,9 @@ Updating with Forge Launcher deletes files that are not part of Forge, so it may
 ## Turn it off or remove it
 
 - **Off:** rename the `retexture` and `retextureUI` folders and restart the game. Rename them back to turn the new art on again.
-- **Only the buttons off:** rename just `retextureUI`. It holds the buttons, panels, key pictures and small icons, and nothing else.
+- **Only the buttons off:** rename just `retextureUI`. It holds the buttons, panels, key pictures and small icons, plus the font if you added it.
 - Both ways work with the launcher and the exe.
-- **Remove:** if you use Forge Launcher, first delete `-javaagent:hd-sprites.jar` from **Extra Java arguments** and click **Save**. Then delete `forge-adventure.l4j.ini`, `forge-adventure-hd.cmd`, `forge-adventure-hd.sh`, `hd-sprites.jar`, `HD-SPRITES-README.txt` and the `retexture` and `retextureUI` folders. Don't delete only `hd-sprites.jar`, because the game won't start without it until the rest is gone too.
+- **Remove:** if you use Forge Launcher, first delete `-javaagent:hd-sprites.jar` from **Extra Java arguments** and click **Save**. Then delete `forge-adventure.l4j.ini`, `forge-adventure-hd.cmd`, `forge-adventure-hd.sh`, `hd-sprites.jar`, `HD-SPRITES-README.txt`, `HD-FONT-README.txt` if you have it, and the `retexture` and `retextureUI` folders. Don't delete only `hd-sprites.jar`, because the game won't start without it until the rest is gone too.
 
 ## Use your own art
 
@@ -69,6 +80,8 @@ The `retexture` and `retextureUI` folders are laid out like the game's `res` fol
 ![Shop signs, old next to new](pictures/shop-signs.png)
 
 ## Credits and license
+
+The optional font is [Literata](https://github.com/googlefonts/literata), copyright 2017 The Literata Project Authors, under the [SIL Open Font License 1.1](https://openfontlicense.org).
 
 The art is based on Forge's own images. The code in `source` builds `hd-sprites.jar`. Forge is licensed under the GPL-3.0, and this project uses the same license (see `LICENSE`).
 
